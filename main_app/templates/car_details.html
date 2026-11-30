@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <h1>Car Details</h1>
+
+    <p>Make: {{car.make}}</p>
+    <p>Model: {{car.model}}</p>
+    <p>Year: {{car.year}}</p>
+
+    {% if car.is_electric %}
+        <p>Car is electric</p>
+    {% endif %}
+
+    <form action='/cars/{{car.id}}/delete' method='post'>
+        {% csrf_token %}
+        <button>Delete Car</button>
+    </form>
+
+    <a href="/cars/{{car.id}}/edit">Edit Car</a>
+{% endblock content %}
